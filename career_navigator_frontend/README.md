@@ -1,82 +1,60 @@
-# Lightweight React Template for KAVIA
+# Career Navigator Frontend (MVP)
 
-This project provides a minimal React template with a clean, modern UI and minimal dependencies.
+A minimalist React SPA implementing the MVP brief with an Ocean Professional theme.
 
 ## Features
+- Routing: Dashboard, Assessment, Roadmap (Cytoscape), Recommendations, Progress
+- Sidebar + Header layout, responsive and accessible basics
+- Global store with persistence (Zustand)
+- API layer with mock fallback (default)
+- Skill assessment and gap analysis
+- Mind map visualization
+- Basic progress tracking and recommendations
 
-- **Lightweight**: No heavy UI frameworks - uses only vanilla CSS and React
-- **Modern UI**: Clean, responsive design with KAVIA brand styling
-- **Fast**: Minimal dependencies for quick loading times
-- **Simple**: Easy to understand and modify
+## Setup
+1. Install dependencies:
+   - npm install
+2. Start dev server:
+   - npm start
+3. Build:
+   - npm run build
 
-## Getting Started
+## Environment Variables
+- REACT_APP_API_BASE: Backend base URL. If not set, the app runs in mock mode.
+- Optional toggles:
+  - REACT_APP_USE_MOCK=true (forces mock mode)
 
-In the project directory, you can run:
+Note: The project container also lists environment variables:
+REACT_APP_API_BASE, REACT_APP_BACKEND_URL, REACT_APP_FRONTEND_URL, REACT_APP_WS_URL, REACT_APP_NODE_ENV, REACT_APP_NEXT_TELEMETRY_DISABLED, REACT_APP_ENABLE_SOURCE_MAPS, REACT_APP_PORT, REACT_APP_TRUST_PROXY, REACT_APP_LOG_LEVEL, REACT_APP_HEALTHCHECK_PATH, REACT_APP_FEATURE_FLAGS, REACT_APP_EXPERIMENTS_ENABLED
 
-### `npm start`
-
-Runs the app in development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-### `npm test`
-
-Launches the test runner in interactive watch mode.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-## Customization
-
-### Colors
-
-The main brand colors are defined as CSS variables in `src/App.css`:
-
-```css
-:root {
-  --kavia-orange: #E87A41;
-  --kavia-dark: #1A1A1A;
-  --text-color: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.7);
-  --border-color: rgba(255, 255, 255, 0.1);
-}
+You can create a .env.local with:
+```
+REACT_APP_API_BASE=
+REACT_APP_USE_MOCK=true
 ```
 
-### Components
+## Architecture
+- src/pages: route pages
+- src/components: reusable UI and layout components
+- src/store: Zustand store with localStorage persistence
+- src/api: client + services + mock data
+- src/utils: constants, mapping, selectors
+- src/styles: theme and layout CSS
 
-This template uses pure HTML/CSS components instead of a UI framework. You can find component styles in `src/App.css`. 
+## Accessibility
+- Keyboard focus-visible outlines
+- ARIA roles for landmark regions
+- Color contrast aligned with theme
 
-Common components include:
-- Buttons (`.btn`, `.btn-large`)
-- Container (`.container`)
-- Navigation (`.navbar`)
-- Typography (`.title`, `.subtitle`, `.description`)
+## Ocean Professional Theme
+- Primary: #374151
+- Secondary: #9CA3AF
+- Success: #10B981
+- Error: #EF4444
+- Background: #FFFFFF
+- Surface: #F9FAFB
+- Text: #111827
 
-## Learn More
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Notes
+- Keep dependencies minimal; no UI frameworks.
+- Cytoscape is used via react-cytoscapejs for mind map.
